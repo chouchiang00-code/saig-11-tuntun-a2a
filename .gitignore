@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+local-model.json
+node_modules/
+runtime/
+*.sqlite*
+*.log
+__pycache__/
+.venv/

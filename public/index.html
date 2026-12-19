@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#007b71">
+  <title>豚豚互助 · 需求匹配</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="header">
+  <div class="wrap bar">
+    <a href="#match" class="brand" aria-label="豚豚互助 · 需求匹配"><img src="/mark.svg" alt="" width="42" height="42"><b>豚豚互助</b><span>需求匹配</span></a>
+    <nav id="nav" aria-label="主导航">
+      <a href="#match" data-tab="match">匹配工作台</a>
+      <a href="#lab" data-tab="lab">十单实验室</a>
+      <a href="#link" data-tab="link">联演回执</a>
+    </nav>
+    <div class="profile"><span class="live-dot"></span><span id="mode">本地模拟</span><span class="avatar owner">A</span></div>
+  </div>
+</header>
+<main id="app" class="wrap"><section class="panel loading">正在恢复本机的求助进度…</section></main>
+<div id="toast" hidden role="status"></div>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+<footer class="wrap foot"><span>豚豚互助 · 虚拟校园</span><span>仅用模拟数据与虚拟积分，不发出真实邀请</span></footer>
+</body>
+</html>

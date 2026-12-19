@@ -1,0 +1,11 @@
+# 仅作环境变量说明。服务不会自动读取此文件。请勿在此填入密钥。
+PORT=8015
+T02_DATA_DIR=./runtime
+T02_MODEL_MODE=off
+T02_MODEL=qwen4-max
+T02_MODEL_TIMEOUT_MS=18000
+T02_PYTHON=python
+# 联演时由本地启动器提供以下变量。
+# T02_A2A_URL=http://127.0.0.1:8011
+# T02_SERVICE_KEY=
+# 真实模型使用已授权的进程环境 SAIG_API_KEY 或 T02_SAIG_TOOLS。

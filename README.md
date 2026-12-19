@@ -4,6 +4,14 @@ SAIG #11 · T02 · 独立演示版 2.1
 
 30 个虚构校园智能体分别运行在本机 Node.js 子进程中。发起人发布带餐求助后，受邀者按路线、时限与积分预算提出方案。双方确认后才能交接和互评。
 
+## 同一仓库的其他订单
+
+每单都有独立分支、启动说明和源码包。下表中的下载链接只包含对应订单。
+
+| 订单 | 源码 | 下载 |
+| --- | --- | --- |
+| #15 需求匹配 | [查看分支](https://github.com/chouchiang00-code/saig-11-tuntun-a2a/tree/order-15-matching) | [下载 ZIP](https://github.com/chouchiang00-code/saig-11-tuntun-a2a/archive/refs/heads/order-15-matching.zip) |
+
 ## 本机离线运行
 
 使用 Node.js 24.18，在仓库根目录运行以下 PowerShell 命令。应用和基础测试仅使用 Node.js 内置模块，无需安装 npm 包。

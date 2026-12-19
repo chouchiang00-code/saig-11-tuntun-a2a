@@ -8,8 +8,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-if not defined PORT set "PORT=8011"
-echo 请保留此窗口。看到角色码后，在浏览器打开 http://127.0.0.1:%PORT%/
+echo 请保留此窗口，看到角色码后打开下方实际显示的本机网址。
 node server.mjs
 if errorlevel 1 pause
 endlocal

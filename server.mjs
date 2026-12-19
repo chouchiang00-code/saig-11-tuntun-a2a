@@ -7,7 +7,7 @@ import {events,order,findOrder,codes,dir,login,logout,authenticate} from './stor
 import {externalReply} from './messaging.mjs';
 import {create,command,view,home,changeProfile,canSee,restart} from './orders.mjs';
 import {modelInfo} from './agents.mjs';
-const port=Number(process.env.PORT||8011);
+let port=Number(process.env.PORT||8011);
 const assets={'/':'index.html','/index.html':'index.html','/observer':'index.html','/app.js':'app.js','/style.css':'style.css','/dolphin.svg':'dolphin.svg','/schema.json':'schema.json'};
 for(const resource of ['index.html','studio.js','studio.css'])assets[resource==='index.html'?'/studio':'/'+resource]='../studio/'+resource;
 const destinations={12:process.env.T02_POLICY_URL,14:process.env.T02_CREDIT_URL,15:process.env.T02_MATCH_URL,desk:process.env.T02_DESK_ORIGIN};
@@ -94,8 +94,15 @@ const server=createServer(async(req,res)=>{
 await startFleet();
 const shutdown=async()=>{server.close();await stopFleet();process.exit(0)};
 process.on('SIGTERM',shutdown);process.on('SIGINT',shutdown);
-server.on('error',e=>{void stopFleet();console.error(e.code==='EADDRINUSE'?'端口已被占用，请修改 PORT 后重试。':e.code);process.exitCode=1;});
-server.listen(port,'127.0.0.1',()=>{
+server.on('error',e=>{
+  if(!process.env.PORT&&['EADDRINUSE','EACCES'].includes(e.code)&&port<65400){
+    port=port===8011?8311:port+100; // 跳过联演及双发起人端口。
+    server.listen(port,'127.0.0.1');return;
+  }
+  void stopFleet();console.error(e.code==='EADDRINUSE'?'指定端口已占用，请修改 PORT 后重试。':e.code);process.exitCode=1;
+});
+server.once('listening',()=>{
+  port=server.address().port;
   console.log('豚豚互助 · 带饭协商  http://127.0.0.1:'+port+'/');
   console.log('本次虚构主人登录码（仅供本机操作，切勿放入截图）');
   for(const k of Object.keys(codes).slice(0,4))console.log(k+'  '+codes[k]);
@@ -103,3 +110,4 @@ server.listen(port,'127.0.0.1',()=>{
   console.log('全部角色码见 '+dir+'\\11-roles.json');
   restart();
 });
+server.listen(port,'127.0.0.1');

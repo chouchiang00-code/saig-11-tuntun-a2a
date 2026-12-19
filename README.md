@@ -1,18 +1,14 @@
 # 豚豚互助 · 智能协商
 
+[SQLite 数据库版启动与数据说明](DATABASE.md)
+
 SAIG #11 · T02 · 独立演示版 2.1
 
 30 个虚构校园智能体分别运行在本机 Node.js 子进程中。发起人发布带餐求助后，受邀者按路线、时限与积分预算提出方案。双方确认后才能交接和互评。
 
-## 同一仓库的其他订单
-
-每单都有独立分支、启动说明和源码包。下表中的下载链接只包含对应订单。
-
-| 订单 | 源码 | 下载 |
-| --- | --- | --- |
-| #15 需求匹配 | [查看分支](https://github.com/chouchiang00-code/saig-11-tuntun-a2a/tree/order-15-matching) | [下载 ZIP](https://github.com/chouchiang00-code/saig-11-tuntun-a2a/archive/refs/heads/order-15-matching.zip) |
-
 ## 本机离线运行
+
+默认端口 8011，冲突时跳过联演端口，从 8311 开始每次加 100。以启动窗口显示的网址为准。
 
 使用 Node.js 24.18，在仓库根目录运行以下 PowerShell 命令。应用和基础测试仅使用 Node.js 内置模块，无需安装 npm 包。
 
@@ -31,7 +27,7 @@ node server.mjs
 
 按 `Ctrl+C` 停止服务，运行 `npm test` 执行自动测试。运行 `npm run verify` 可在临时目录演示一笔完整订单。可选的 [A2A 客户端测试](智能体运行与接入.md)另需在 `interop/` 安装依赖。
 
-`fixtures/` 中的带饭场景来自随题虚构样本，`campus.json` 补充虚拟角色及路线成本。运行数据默认保存在 `.runtime/`。如需重新演示，可在启动前把 `T02_DATA_DIR` 设为新的空目录。端口冲突可设置 `PORT`，再按终端显示的地址访问。
+`fixtures/` 中的带饭场景来自随题虚构样本，`campus.json` 补充虚拟角色及路线成本。运行数据默认保存在 `.runtime/`。如需重新演示，可在启动前把 `T02_DATA_DIR` 设为新的空目录。
 
 ## 使用限制
 

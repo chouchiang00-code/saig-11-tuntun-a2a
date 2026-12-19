@@ -5,7 +5,7 @@ import {ensure,record} from './domain.mjs';
 import {match} from './link.mjs';
 import {save,read} from './store.mjs';
 
-const PORT=Number(process.env.PORT??8015);
+let port=Number(process.env.PORT??8015);
 const files={'/':'index.html','/app.js':'app.js','/style.css':'style.css','/mark.svg':'mark.svg','/campus.svg':'campus.svg'};
 const mimes={html:'text/html',js:'text/javascript',css:'text/css',svg:'image/svg+xml'};
 const hash=s=>createHash('sha256').update(s).digest();
@@ -62,4 +62,12 @@ export const server=createServer(async(req,res)=>{
     send({error:e.error??'INTERNAL',message:e.status?e.message:'暂时无法完成操作，请稍后重试。'});
   }
 });
-server.listen(PORT,'127.0.0.1',()=>console.log('豚豚互助 · 需求匹配  http://127.0.0.1:'+server.address().port));
+server.on('error',e=>{
+  if(!process.env.PORT&&['EADDRINUSE','EACCES'].includes(e.code)&&port<65400){
+    port=port===8015?8315:port+100;
+    server.listen(port,'127.0.0.1');return;
+  }
+  console.error('启动失败，请检查指定端口。',e.code);process.exitCode=1;
+});
+server.once('listening',()=>console.log('豚豚互助 · 需求匹配  http://127.0.0.1:'+server.address().port));
+server.listen(port,'127.0.0.1');

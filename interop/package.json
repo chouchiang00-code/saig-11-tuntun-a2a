@@ -1,0 +1,1 @@
+{"name":"tuntun-official-client-check","version":"2.0.0","private":true,"type":"module","scripts":{"test":"node sdk-check.mjs"},"dependencies":{"@a2a-js/sdk":"1.3.0"}}

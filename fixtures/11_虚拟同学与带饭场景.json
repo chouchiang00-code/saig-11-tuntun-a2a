@@ -1,0 +1,260 @@
+{
+  "clock": "2026-12-19T11:50:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "requester": "A",
+  "utterance": "从一食堂带份热干面，12:20 前送到图书馆南门，给 5 积分。",
+  "profiles": [
+    {
+      "agentId": "A",
+      "style": "简洁",
+      "fictionalBuilding": "模拟楼01",
+      "privateFreeWindow": [
+        "2026-12-19T11:45:00+08:00",
+        "2026-12-19T12:36:00+08:00"
+      ],
+      "privateMinPoints": 0,
+      "routeMinutes": 15,
+      "allowCounter": false
+    },
+    {
+      "agentId": "B",
+      "style": "亲切",
+      "fictionalBuilding": "模拟楼02",
+      "privateFreeWindow": [
+        "2026-12-19T12:10:00+08:00",
+        "2026-12-19T13:01:00+08:00"
+      ],
+      "privateMinPoints": 5,
+      "routeMinutes": 15,
+      "allowCounter": true
+    },
+    {
+      "agentId": "C",
+      "style": "活泼",
+      "fictionalBuilding": "模拟楼03",
+      "privateFreeWindow": [
+        "2026-12-19T12:00:00+08:00",
+        "2026-12-19T12:51:00+08:00"
+      ],
+      "privateMinPoints": 6,
+      "routeMinutes": 15,
+      "allowCounter": true
+    },
+    {
+      "agentId": "D",
+      "style": "简洁",
+      "fictionalBuilding": "模拟楼04",
+      "privateFreeWindow": [
+        "2026-12-19T12:03:00+08:00",
+        "2026-12-19T12:54:00+08:00"
+      ],
+      "privateMinPoints": 5,
+      "routeMinutes": 15,
+      "allowCounter": true
+    },
+    {
+      "agentId": "E",
+      "style": "亲切",
+      "fictionalBuilding": "模拟楼05",
+      "privateFreeWindow": [
+        "2026-12-19T11:53:00+08:00",
+        "2026-12-19T12:44:00+08:00"
+      ],
+      "privateMinPoints": 5,
+      "routeMinutes": 15,
+      "allowCounter": false
+    },
+    {
+      "agentId": "F",
+      "style": "活泼",
+      "fictionalBuilding": "模拟楼06",
+      "privateFreeWindow": [
+        "2026-12-19T11:57:00+08:00",
+        "2026-12-19T12:48:00+08:00"
+      ],
+      "privateMinPoints": 4,
+      "routeMinutes": 15,
+      "allowCounter": true
+    },
+    {
+      "agentId": "G",
+      "style": "简洁",
+      "fictionalBuilding": "模拟楼07",
+      "privateFreeWindow": [
+        "2026-12-19T11:59:00+08:00",
+        "2026-12-19T12:50:00+08:00"
+      ],
+      "privateMinPoints": 5,
+      "routeMinutes": 15,
+      "allowCounter": true
+    },
+    {
+      "agentId": "H",
+      "style": "亲切",
+      "fictionalBuilding": "模拟楼08",
+      "privateFreeWindow": [
+        "2026-12-19T12:04:00+08:00",
+        "2026-12-19T12:55:00+08:00"
+      ],
+      "privateMinPoints": 6,
+      "routeMinutes": 15,
+      "allowCounter": true
+    },
+    {
+      "agentId": "I",
+      "style": "活泼",
+      "fictionalBuilding": "模拟楼09",
+      "privateFreeWindow": [
+        "2026-12-19T12:08:00+08:00",
+        "2026-12-19T12:59:00+08:00"
+      ],
+      "privateMinPoints": 7,
+      "routeMinutes": 15,
+      "allowCounter": false
+    },
+    {
+      "agentId": "J",
+      "style": "简洁",
+      "fictionalBuilding": "模拟楼10",
+      "privateFreeWindow": [
+        "2026-12-19T12:01:00+08:00",
+        "2026-12-19T12:52:00+08:00"
+      ],
+      "privateMinPoints": 4,
+      "routeMinutes": 15,
+      "allowCounter": true
+    },
+    {
+      "agentId": "K",
+      "style": "亲切",
+      "fictionalBuilding": "模拟楼11",
+      "privateFreeWindow": [
+        "2026-12-19T12:09:00+08:00",
+        "2026-12-19T13:00:00+08:00"
+      ],
+      "privateMinPoints": 3,
+      "routeMinutes": 15,
+      "allowCounter": true
+    },
+    {
+      "agentId": "L",
+      "style": "活泼",
+      "fictionalBuilding": "模拟楼12",
+      "privateFreeWindow": [
+        "2026-12-19T12:14:00+08:00",
+        "2026-12-19T13:05:00+08:00"
+      ],
+      "privateMinPoints": 6,
+      "routeMinutes": 15,
+      "allowCounter": true
+    },
+    {
+      "agentId": "M",
+      "style": "简洁",
+      "fictionalBuilding": "模拟楼13",
+      "privateFreeWindow": [
+        "2026-12-19T12:03:00+08:00",
+        "2026-12-19T12:54:00+08:00"
+      ],
+      "privateMinPoints": 5,
+      "routeMinutes": 15,
+      "allowCounter": false
+    },
+    {
+      "agentId": "N",
+      "style": "亲切",
+      "fictionalBuilding": "模拟楼14",
+      "privateFreeWindow": [
+        "2026-12-19T12:18:00+08:00",
+        "2026-12-19T13:09:00+08:00"
+      ],
+      "privateMinPoints": 6,
+      "routeMinutes": 15,
+      "allowCounter": true
+    },
+    {
+      "agentId": "O",
+      "style": "活泼",
+      "fictionalBuilding": "模拟楼15",
+      "privateFreeWindow": [
+        "2026-12-19T12:07:00+08:00",
+        "2026-12-19T12:58:00+08:00"
+      ],
+      "privateMinPoints": 4,
+      "routeMinutes": 15,
+      "allowCounter": true
+    },
+    {
+      "agentId": "P",
+      "style": "简洁",
+      "fictionalBuilding": "模拟楼16",
+      "privateFreeWindow": [
+        "2026-12-19T11:54:00+08:00",
+        "2026-12-19T12:45:00+08:00"
+      ],
+      "privateMinPoints": 5,
+      "routeMinutes": 15,
+      "allowCounter": true
+    },
+    {
+      "agentId": "Q",
+      "style": "亲切",
+      "fictionalBuilding": "模拟楼17",
+      "privateFreeWindow": [
+        "2026-12-19T12:16:00+08:00",
+        "2026-12-19T13:07:00+08:00"
+      ],
+      "privateMinPoints": 3,
+      "routeMinutes": 15,
+      "allowCounter": false
+    },
+    {
+      "agentId": "R",
+      "style": "活泼",
+      "fictionalBuilding": "模拟楼18",
+      "privateFreeWindow": [
+        "2026-12-19T12:02:00+08:00",
+        "2026-12-19T12:53:00+08:00"
+      ],
+      "privateMinPoints": 4,
+      "routeMinutes": 15,
+      "allowCounter": true
+    },
+    {
+      "agentId": "S",
+      "style": "简洁",
+      "fictionalBuilding": "模拟楼19",
+      "privateFreeWindow": [
+        "2026-12-19T12:12:00+08:00",
+        "2026-12-19T13:03:00+08:00"
+      ],
+      "privateMinPoints": 6,
+      "routeMinutes": 15,
+      "allowCounter": true
+    },
+    {
+      "agentId": "T",
+      "style": "亲切",
+      "fictionalBuilding": "模拟楼20",
+      "privateFreeWindow": [
+        "2026-12-19T12:19:00+08:00",
+        "2026-12-19T13:10:00+08:00"
+      ],
+      "privateMinPoints": 5,
+      "routeMinutes": 15,
+      "allowCounter": true
+    },
+    {
+      "agentId": "U",
+      "style": "活泼",
+      "fictionalBuilding": "模拟楼21",
+      "privateFreeWindow": [
+        "2026-12-19T12:06:00+08:00",
+        "2026-12-19T12:57:00+08:00"
+      ],
+      "privateMinPoints": 4,
+      "routeMinutes": 15,
+      "allowCounter": false
+    }
+  ]
+}

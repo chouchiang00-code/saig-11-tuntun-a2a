@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f6fc"><link rel="icon" href="/dolphin.svg">
+<title>豚豚互助 · 实时协商室</title>
+<link rel="stylesheet" href="/studio.css"><script type="module" src="/studio.js"></script>
+</head>
+<body data-view="chat">
+<header class="site">
+  <div class="bar wrap">
+    <a class="brand" href="/studio" aria-label="豚豚互助协商室"><img src="/dolphin.svg" alt="" width="38" height="38"><b>豚豚互助</b></a>
+    <nav id="nav" aria-label="四题工作台"></nav>
+    <div class="account">
+      <span id="presence"><i class="bulb"></i><span id="connect">正在连接</span></span>
+      <button id="seat" class="primary" aria-live="polite" aria-atomic="true" aria-haspopup="dialog"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 21v-1.5a5.5 5.5 0 0 0-5.5-5.4h-4a5.5 5.5 0 0 0-5.5 5.4V21M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg><span>进入主人席位</span></button>
+      <button class="plain navToggle" id="toggleMenu" aria-label="切换工作台导航" aria-controls="nav" aria-expanded="false"><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div id="banner" role="status" hidden></div>
+  <section class="toolbar">
+    <div class="title"><h1>实时协商室</h1><div id="stage"></div><ol id="steps" aria-label="订单进度"></ol></div>
+    <div class="tools">
+      <label class="orderPick" id="pickWrap" hidden><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4H4v17l4-2 4 2 4-2 4 2V4h-2M8 3h8v4H8zM8 11h8m-8 4h5"/></svg><select id="pick" aria-label="切换互助单"></select><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></label>
+      <a class="button light" id="classic" href="/observer"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 1 0 .01 0M5 15a3 3 0 1 0 .01 0m14 0a3 3 0 1 0 .01 0M12 9v3m-7 3v-3h14v3"/></svg>收发关系</a>
+      <a class="button primary" id="start" href="/">主人窗口</a>
+    </div>
+  </section>
+  <section id="empty" class="paper empty" hidden>
+    <div><span class="type">校园互助</span><h2>今天想请谁帮个忙？</h2>
+      <p>发起人核对需求和邀请名单后，就能在这里看豚豚们商量交接地点、时间和积分。</p>
+      <a href="/" class="button primary">发起第一单 <svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    </div><div class="emptyArt" aria-hidden="true"><svg class="campusArt" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<defs>
+ <linearGradient id="far" x2="0" y2="1"><stop stop-color="#9fceff"/><stop offset="1" stop-color="#d9eafa"/></linearGradient>
+ <linearGradient id="roof" x2="1" y2=".2"><stop stop-color="#f59861"/><stop offset="1" stop-color="#ffb36b"/></linearGradient>
+ <linearGradient id="grass" x2=".9" y2=".2"><stop stop-color="#99e0be"/><stop offset="1" stop-color="#5bc19d"/></linearGradient>
+ <linearGradient id="river" x2="0" y2="1"><stop stop-color="#6dc3fb"/><stop offset="1" stop-color="#a8e1ff"/></linearGradient>
+ <linearGradient id="fade" x2="1" y2="0"><stop stop-color="#e5f2ff" stop-opacity="0"/><stop offset=".28" stop-color="white"/></linearGradient>
+ <mask id="blueMist"><path fill="url(#fade)" d="M0 0h700v260H0z"/></mask>
+ <g id="poplar">
+   <path fill="#4fb995" d="M0-64c-8 0-14 32-14 45Q-14-7 0-7q14 0 14-12c0-13-6-45-14-45"/>
+   <path fill="#179f82" d="M0-64C8-64 14-32 14-19q0 12-14 12"/>
+   <path d="M0-42V0m0-24-7-7m7 14 7-7" stroke="#167477" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+ </g>
+ <g id="maple">
+  <path fill="#399e89" d="M-23-27q-11-16 1-26 1-21 21-21 22-2 26 25 10 6 4 19-6 14-26 13-18 1-26-10"/>
+  <path fill="#65c693" d="M-21-25q-13-16-1-28 1-21 21-21 6 0 11 3c3 8-3 21 4 28-4 12-15 17-35 18"/>
+  <path d="M1-54V0m0-30-12-12m12 4 10-11" fill="none" stroke="#136373" stroke-width="3.5" stroke-linecap="round"/>
+ </g>
+ <g id="window">
+  <rect width="12" height="20" rx="1" fill="#4577bb"/>
+  <path fill="#70ace0" d="M0 3h10v6H0zm0 8h10v9H0z"/>
+  <path d="M-2 21h16" stroke="#ffcf9c" stroke-width="2"/>
+ </g>
+ <g id="floor">
+   <use href="#window"/><use href="#window" x="24"/><use href="#window" x="48"/><use href="#window" x="72"/><use href="#window" x="96"/>
+ </g>
+ <g id="arch"><path d="M0 0v-20a8 8 0 1 1 16 0V0" fill="#3966a3"/><path d="M3 0v-16h10V0" fill="#244b87"/></g>
+ <g id="cloud"><path d="M0 0q4-9 15-10 8-20 27-14Q52-22 58-10q15-4 22 10" fill="#fff"/></g>
+ <g id="pole"><path d="M0-23V0" stroke="#406c9f" stroke-width="2.4"/><circle cy="-27" r="4" fill="#fff5c6" stroke="#5182aa"/></g>
+</defs>
+<g mask="url(#blueMist)">
+  <circle cx="519" cy="80" r="47" fill="#ffdf95"/>
+  <use href="#cloud" transform="translate(91 92) scale(.9)"/><use href="#cloud" transform="translate(404 74) scale(.55)"/>
+  <use href="#cloud" transform="translate(551 57) scale(1.2)"/><use href="#cloud" transform="translate(205 54) scale(.56)"/>
+  <g stroke="#5a9bcd" stroke-width="2.1" fill="none" stroke-linecap="round">
+    <path d="M272 40q6 2 9 7 3-8 12-9M302 27q5 1 7 5 3-5 8-6M645 79q6 0 10 7 3-5 9-7"/>
+  </g>
+  <path d="M0 151Q86 111 153 131Q248 82 341 132q45-37 93-14 83-47 141-18 49 12 125-22v119H0Z" fill="#bedfff"/>
+  <path d="M0 162h81v-41h40v15h14v-31h27v29h19v-15h24v13h16V95h25v35h24v-24h20v25h12v-20h23v10h46v-13h50v28h70V96h35v25h21v-20h22V80h18v32h42v-9h21v21h29V98h21v105H0" fill="url(#far)"/>
+  <path d="M0 170q67-49 153-20 48-28 107 5 117-40 162 0l50-7q79-21 138-15 14-22 50-17l40 11v64H0" fill="#88cbc9"/>
+  <path fill="#83cfaa" d="M0 166h700v47H0z"/>
+  <use href="#poplar" transform="translate(212 179) scale(.84)"/>
+  <use href="#poplar" transform="translate(230 182) scale(1.35)"/>
+  <use href="#maple" transform="translate(507 175) scale(.86)"/>
+  <use href="#poplar" transform="translate(529 175) scale(1.12)"/>
+  <use href="#poplar" transform="translate(549 176) scale(.7)"/>
+  <g transform="translate(231 0)">
+    <path fill="#ffe6c6" d="M0 104h255v79H0z"/>
+    <path fill="#ffc487" d="M251 104h21v79h-21z"/>
+    <path fill="#fff4d9" d="M0 108h248v73H0z"/>
+    <path d="M-8 107 5 89h258l18 18z" fill="url(#roof)"/>
+    <path d="M241 90h22l17 17h-21z" fill="#e47c4d"/>
+    <path d="M-7 107h287" stroke="#fff4df" stroke-width="4"/>
+    <path d="M0 109h252" stroke="#f5ba87" stroke-width="3"/>
+    <use href="#floor" x="11" y="117"/><use href="#floor" x="135" y="117"/>
+    <path fill="#ffddb6" d="M0 144h250v5H0z"/>
+    <use href="#floor" x="11" y="153"/><use href="#floor" x="135" y="153"/>
+    <path d="M99 84h65v99H99z" fill="#f7bd89"/>
+    <path d="M99 84h54v99H99z" fill="#ffeed4"/>
+    <path d="M105 64h49v49h-49z" fill="#e48b59"/>
+    <path d="M105 60h42v53h-42z" fill="#ffb977"/>
+    <path d="M126 22 98 65h62Z" fill="#4278d2"/><path d="m126 22 19 43h15Z" fill="#2254a3"/>
+    <path d="M126 23V8" stroke="#2764b7" stroke-width="2"/><path d="M126 8q8-3 15 2l-15 6" fill="#ff9163"/>
+    <path d="M98 65h61" stroke="#fff9df" stroke-width="5"/>
+    <circle cx="126" cy="87" r="15" fill="#fffbee" stroke="#d88150" stroke-width="2"/>
+    <path d="M126 77v10l8 4" stroke="#3c6299" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+    <path d="m91 128 35-22 36 22v6H91Z" fill="#fffbeb"/>
+    <path d="m98 126 28-17 27 17Z" fill="#ffba7d"/><circle cx="126" cy="119" r="3.5" fill="#fffcdf"/>
+    <path fill="#eea675" d="M96 134h62v47H96z"/><path fill="#fbd594" d="M96 134h55v47H96z"/>
+    <use href="#arch" transform="translate(116 181) scale(1.25)"/>
+    <path d="M101 134v47m10-47v47m30-47v47m10-47v47" fill="none" stroke="#fffbe8" stroke-width="6"/>
+    <path d="M96 183h60m-65 5h70" stroke="#f0c79f" stroke-width="5"/>
+  </g>
+  <g transform="translate(107 111)">
+    <path fill="#ffe9ce" d="M0 10h99v69H0z"/><path fill="#f6bb88" d="M99 10h19v69H99z"/>
+    <path fill="#4980e3" d="m-9 12 14-16h102l18 16z"/><path fill="#2f60af" d="M89-4h18l18 16h-19Z"/>
+    <use href="#window" x="12" y="18"/><use href="#window" x="33" y="18"/><use href="#window" x="54" y="18"/><use href="#window" x="75" y="18"/>
+    <path d="M10 47h79v32H10z" fill="#3769ac"/><path d="M16 47v26h39V47" fill="#9ac6e8"/><path d="M19 47h32L21 73h-5v-7Z" fill="#fff" opacity=".55"/>
+    <path d="M65 79V46m9 17v5" stroke="#ffdfad" stroke-width="3"/>
+    <path fill="#fffcef" d="M2 41h95l6 12q-3 12-15 2-9 9-16 0-8 9-16 0-8 9-16 0-8 9-16 0-8 9-16 0-12 6-11-1Z"/>
+    <path fill="#ff8951" d="M2 41h12L9 55q-5 7-12 0Zm24 0h14v14q-10 10-16 0zm30 0h14l2 14q-8 9-16 0zm28 0h13l6 12q-3 11-15 2z"/>
+  </g>
+  <g transform="translate(544 131)">
+    <rect width="139" height="61" fill="#ffe6c8"/>
+    <path d="M-13 0 13-18h97l40 18" fill="#4684df"/><path d="M91-18h20l39 18h-26" fill="#255ab5"/>
+    <use href="#floor" x="12" y="8"/><use href="#floor" x="12" y="34"/>
+    <path fill="#edb27b" d="M121 0h18v61h-18Z"/>
+    <path fill="#f4fbff" d="M-4-1h145v5H-4z"/>
+  </g>
+  <use href="#maple" transform="translate(119 193) scale(.8)"/>
+  <use href="#poplar" transform="translate(80 192) scale(1.21)"/>
+  <use href="#maple" transform="translate(248 193) scale(.73)"/>
+  <use href="#poplar" transform="translate(270 191) scale(.74)"/>
+  <use href="#maple" transform="translate(454 191) scale(.85)"/>
+  <use href="#maple" transform="translate(634 193) scale(1.13)"/>
+  <use href="#poplar" transform="translate(668 192) scale(1.38)"/>
+  <path fill="url(#grass)" d="M0 181q28-12 46 1 35-14 75 9 48 15 72-3 37-28 83-4 27-17 50-2l62 1q9-12 23-2 9-22 45 0 47-10 82 2 76 15 162-13v90H0"/>
+  <path fill="#ffe3b7" d="M330 190h54l24 11h292v11H0v-11h307Z"/>
+  <path fill="url(#river)" d="M0 224q121-11 218 4 61 10 180-3t302 1v34H0"/>
+  <path d="M120 240h102m29 7h71m115-12h53m94 14h56m-66-10h21m-220 13h11" stroke="#e6fbff" fill="none" stroke-width="2" stroke-linecap="round"/>
+  <use href="#pole" transform="translate(305 203) scale(1.18)"/><use href="#pole" transform="translate(411 203) scale(1.18)"/>
+  <path d="m274 260 55-53h57l55 53Z" fill="#f8cb98"/>
+  <path d="m286 260 46-53h51l46 53Z" fill="#ffe6bc"/>
+  <path d="m280 260 49-55m57 0 49 55" stroke="#d7976a" stroke-width="2"/>
+  <path d="m269 253 59-56m59 0 59 56" stroke="#fff2d9" stroke-width="5" stroke-linecap="round"/>
+  <path d="M282 237v23m24-43v19m22-42v14m59-14v14m22 9v19m24 1v23" stroke="#ffe3ba" stroke-width="5.5" stroke-linecap="round"/>
+  <g stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(530 196)">
+      <circle r="10" cy="1" cx="0" fill="none" stroke="#204574"/><circle r="10" cy="1" cx="32" fill="none" stroke="#204574"/>
+      <path d="M0 1h17l10-13H11Zm17 0-8-18m23 18-7-21h7" stroke="#365dbd" fill="none"/><path d="M5-17h8" stroke="#3e4b72"/>
+      <path d="M22-24q-3-10-12-5L7-15l9 2 1 11" stroke="#23407d" stroke-width="5" fill="none"/>
+      <path d="m9-18 7-12 9 9" stroke="#ffae53" stroke-width="6" fill="none"/><circle cx="20" cy="-36" r="5.5" fill="#ffd097"/><path d="M15-34q-2-8 8-5" stroke="#24457b" stroke-width="4.5" fill="none"/>
+    </g>
+    <path d="M182 114Q217 33 314 78m80-10q69-67 149 20" stroke="#588bf4" stroke-width="2" stroke-dasharray="4 7" fill="none"/>
+  </g>
+  <g transform="translate(162 53)">
+    <path d="M0 0h26q12 0 12 12v18q0 12-12 12H17l-7 8-2-8H0q-12 0-12-12V12Q-12 0 0 0" fill="#fff"/>
+    <path fill="#2e63de" d="M1 20h24q-1 12-12 12T1 20Z"/>
+    <path d="M7 16q-3-2 0-6m6 6q-3-2 0-6m6 6q-3-2 0-6M9 33h8" stroke="#ef944c" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(581 82)">
+    <path d="M-14-20h28a10 10 0 0 1 10 10v20q0 10-10 10H6l-7 8-5-8h-8q-10 0-10-10v-20q0-10 10-10" fill="#2c62e5"/>
+    <path d="m-10 0 7 7L11-7" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+  <path d="M0 245q27-41 51-16 27-20 55 18 17-14 45 13H0m700 0h-145q24-16 44-10 11-22 36-16 23-43 65-4Z" fill="#45b590"/>
+  <path d="M700 260h-87q20-16 30-13 21-34 57-13Z" fill="#188e86"/>
+</g></svg></div>
+  </section>
+  <div class="columns">
+    <section id="order" class="ticket" aria-label="本单需求"></section>
+    <div id="mobileTabs" role="group" aria-label="选择工作区">
+      <button data-view="chat" aria-pressed="true"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17.5l-2.5 3V6.6C3 4.6 4.6 3 6.6 3H17.5A3.5 3.5 0 0 1 21 6.5v7.4a3.6 3.6 0 0 1-3.6 3.6H5.5ZM8 9h8m-8 4h5"/></svg>对话</button>
+      <button data-view="offers" aria-pressed="false"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8.3 12 14l10-5.7L12 3ZM2 12.5 12 18l10-5.5M2 16.6 12 22l10-5.4"/></svg>方案 <span id="bidCount"></span></button>
+      <button data-view="fleet" aria-pressed="false"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg>智能体 <span id="fleetCount"></span></button>
+    </div>
+    <section id="members" class="paper members">
+      <div class="row"><h2><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg>智能体网络</h2><b class="onlineStat" id="alive">连接中</b></div>
+      <div id="matrix" role="group" aria-label="选择智能体查看进程"></div>
+      <div class="legend"><span><i></i>本单参与</span><span><i></i>在线待命</span><span><i></i>离线</span></div>
+      <div id="worker"></div>
+    </section>
+    <section id="center" class="paper conversation">
+      <div class="chatTop">
+        <div class="row"><h2><svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17.5l-2.5 3V6.6C3 4.6 4.6 3 6.6 3H17.5A3.5 3.5 0 0 1 21 6.5v7.4a3.6 3.6 0 0 1-3.6 3.6H5.5ZM8 9h8m-8 4h5"/></svg>协商对话</h2><div class="cluster">
+          <button id="protocol" class="textBtn"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h2m10 0h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2M8 12h.1m3.9 0h.1m3.9 0h.1"/></svg><span>协议与推理记录</span></button>
+          <button id="focus" class="plain" title="展开对话" aria-label="展开对话" aria-pressed="false"><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5m11 5h5v-5"/></svg></button>
+        </div></div>
+        <div id="people" class="contacts" role="group" aria-label="对话对象"></div>
+      </div>
+      <div class="thread">
+        <div id="stream" aria-live="polite" aria-label="协商逐句记录" tabindex="0"></div>
+        <button id="bottom" class="light" hidden><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>回到最新</button>
+      </div>
+      <div id="composer"></div>
+    </section>
+    <div class="rightRail">
+      <section id="offers" class="paper"></section>
+      <section class="paper" id="study"></section>
+    </div>
+  </div>
+  <footer><span class="cluster"><svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3.5-9L15 21l3-9h4"/></svg><span id="mode"></span><span class="footDivider">A2A 1.0</span></span><span>虚构校园 · 交接时间为模拟时刻，模型耗时为实测</span><span id="time"></span></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div id="notice" role="status"></div>
+</body>
+</html>

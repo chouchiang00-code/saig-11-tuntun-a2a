@@ -1,0 +1,484 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "豚豚互助 · tuntun/1 消息",
+  "description": "自定义校园模拟协议。外部候选只能回复 DECLINE、AVAILABLE、COUNTER。",
+  "type": "object",
+  "properties": {
+    "protocol": {
+      "const": "tuntun/1"
+    },
+    "traceId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{8,96}$"
+    },
+    "orderId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{8,96}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "round": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "messageId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{8,96}$"
+    },
+    "replyTo": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{8,96}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "from": {
+      "type": "string",
+      "pattern": "^[A-Z]{1,5}[0-9]{0,2}$"
+    },
+    "to": {
+      "type": "string",
+      "pattern": "^[A-Z]{1,5}[0-9]{0,2}$"
+    },
+    "type": {
+      "enum": [
+        "REQUEST",
+        "DECLINE",
+        "AVAILABLE",
+        "COUNTER",
+        "REQUEST_APPROVAL",
+        "OWNER_ACCEPT",
+        "COMMIT",
+        "WITHDRAW"
+      ]
+    },
+    "at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\+08:00$"
+    },
+    "expiresAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\+08:00$"
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "protocol",
+    "traceId",
+    "orderId",
+    "revision",
+    "round",
+    "messageId",
+    "replyTo",
+    "from",
+    "to",
+    "type",
+    "at",
+    "expiresAt",
+    "payload"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "option": {
+      "type": "object",
+      "properties": {
+        "publicPoint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "eta": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\+08:00$"
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "binding": {
+          "const": false
+        }
+      },
+      "required": [
+        "publicPoint",
+        "eta",
+        "points",
+        "binding"
+      ],
+      "additionalProperties": false
+    },
+    "REQUEST": {
+      "type": "object",
+      "properties": {
+        "item": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pickup": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publicPoint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "deadline": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\+08:00$"
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "binding": {
+          "const": false
+        },
+        "allowedPoints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "item",
+        "pickup",
+        "publicPoint",
+        "deadline",
+        "points",
+        "binding",
+        "allowedPoints"
+      ],
+      "additionalProperties": false
+    },
+    "DECLINE": {
+      "type": "object",
+      "properties": {
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/option"
+          },
+          "uniqueItems": true,
+          "minItems": 0,
+          "maxItems": 0
+        }
+      },
+      "required": [
+        "options"
+      ],
+      "additionalProperties": false
+    },
+    "AVAILABLE": {
+      "type": "object",
+      "properties": {
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/option"
+          },
+          "uniqueItems": true,
+          "minItems": 1,
+          "maxItems": 1
+        }
+      },
+      "required": [
+        "options"
+      ],
+      "additionalProperties": false
+    },
+    "COUNTER": {
+      "type": "object",
+      "properties": {
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/option"
+          },
+          "uniqueItems": true,
+          "minItems": 1,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "options"
+      ],
+      "additionalProperties": false
+    },
+    "REQUEST_APPROVAL": {
+      "type": "object",
+      "properties": {
+        "item": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pickup": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publicPoint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "deadline": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\+08:00$"
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "binding": {
+          "const": false
+        }
+      },
+      "required": [
+        "item",
+        "pickup",
+        "publicPoint",
+        "deadline",
+        "points",
+        "binding"
+      ],
+      "additionalProperties": false
+    },
+    "OWNER_ACCEPT": {
+      "type": "object",
+      "properties": {
+        "item": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pickup": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publicPoint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "deadline": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\+08:00$"
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "binding": {
+          "const": false
+        }
+      },
+      "required": [
+        "item",
+        "pickup",
+        "publicPoint",
+        "deadline",
+        "points",
+        "binding"
+      ],
+      "additionalProperties": false
+    },
+    "COMMIT": {
+      "type": "object",
+      "properties": {
+        "item": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pickup": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publicPoint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "deadline": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\+08:00$"
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "binding": {
+          "const": true
+        },
+        "helper": {
+          "type": "string",
+          "pattern": "^[A-Z]{1,5}[0-9]{0,2}$"
+        },
+        "actionId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{8,96}$"
+        }
+      },
+      "required": [
+        "item",
+        "pickup",
+        "publicPoint",
+        "deadline",
+        "points",
+        "binding",
+        "helper",
+        "actionId"
+      ],
+      "additionalProperties": false
+    },
+    "WITHDRAW": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "enum": [
+            "ASSIGNED",
+            "CLOSED",
+            "REVOKED"
+          ]
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "type": {
+          "const": "REQUEST"
+        },
+        "payload": {
+          "$ref": "#/$defs/REQUEST"
+        },
+        "replyTo": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "DECLINE"
+        },
+        "payload": {
+          "$ref": "#/$defs/DECLINE"
+        },
+        "replyTo": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{8,96}$"
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "AVAILABLE"
+        },
+        "payload": {
+          "$ref": "#/$defs/AVAILABLE"
+        },
+        "replyTo": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{8,96}$"
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "COUNTER"
+        },
+        "payload": {
+          "$ref": "#/$defs/COUNTER"
+        },
+        "replyTo": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{8,96}$"
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "REQUEST_APPROVAL"
+        },
+        "payload": {
+          "$ref": "#/$defs/REQUEST_APPROVAL"
+        },
+        "replyTo": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{8,96}$"
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "OWNER_ACCEPT"
+        },
+        "payload": {
+          "$ref": "#/$defs/OWNER_ACCEPT"
+        },
+        "replyTo": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{8,96}$"
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "COMMIT"
+        },
+        "payload": {
+          "$ref": "#/$defs/COMMIT"
+        },
+        "replyTo": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{8,96}$"
+        },
+        "from": {
+          "const": "ORDER"
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "WITHDRAW"
+        },
+        "payload": {
+          "$ref": "#/$defs/WITHDRAW"
+        },
+        "replyTo": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{8,96}$"
+        }
+      }
+    }
+  ]
+}

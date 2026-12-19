@@ -1,0 +1,15 @@
+.runtime/
+.preview*/
+.test*/
+*.sqlite*
+*.log
+*.local
+local-model.json
+.env
+.env.*
+!.env.example
+11-roles.json
+node_modules/
+__pycache__/
+*.pyc
+.runtime-*/

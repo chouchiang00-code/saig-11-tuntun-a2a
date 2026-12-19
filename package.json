@@ -1,0 +1,15 @@
+{
+  "name": "tuntun-campus-a2a",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "description": "豚豚互助 · 带饭协商 · 虚构校园演示",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs network-tests/*.test.mjs",
+    "verify": "node verify.mjs"
+  }
+}

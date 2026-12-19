@@ -1,0 +1,175 @@
+{
+  "description": "完全虚构的午间带饭沙盘。按顺序读取试跑数据和以下增补资料，本地演示按邻近序号推荐。路线成本与基础南门路线的差额叠加。",
+  "pickups": {
+    "一食堂": 0,
+    "二食堂": 2,
+    "三食堂": 3,
+    "东区食堂": 1,
+    "西区食堂": 2,
+    "风味食堂": 3,
+    "校园面馆": 1,
+    "校园茶铺": 2,
+    "学生餐厅": 0
+  },
+  "destinations": {
+    "图书馆南门": {
+      "minutes": 0,
+      "cost": 1
+    },
+    "图书馆东门": {
+      "minutes": -2,
+      "cost": 0
+    },
+    "体育馆门口": {
+      "minutes": 2,
+      "cost": 2
+    },
+    "教学楼门口": {
+      "minutes": 3,
+      "cost": 2
+    },
+    "宿舍区门口": {
+      "minutes": 2,
+      "cost": 1
+    },
+    "图书馆北门": {
+      "minutes": 2,
+      "cost": 1
+    },
+    "教学楼南门": {
+      "minutes": 1,
+      "cost": 1
+    },
+    "图书馆西门": {
+      "minutes": 1,
+      "cost": 1
+    },
+    "校门口": {
+      "minutes": 3,
+      "cost": 2
+    },
+    "活动中心": {
+      "minutes": 1,
+      "cost": 1
+    },
+    "实验楼门口": {
+      "minutes": 2,
+      "cost": 2
+    }
+  },
+  "defaultAlternatives": [
+    "图书馆南门",
+    "图书馆东门"
+  ],
+  "baselineCost": 1,
+  "append": [
+    {
+      "agentId": "V",
+      "style": "从容",
+      "fictionalBuilding": "模拟楼22",
+      "privateFreeWindow": [
+        "2026-12-19T12:01:00+08:00",
+        "2026-12-19T13:09:00+08:00"
+      ],
+      "privateMinPoints": 3,
+      "routeMinutes": 12,
+      "allowCounter": false
+    },
+    {
+      "agentId": "W",
+      "style": "开朗",
+      "fictionalBuilding": "模拟楼23",
+      "privateFreeWindow": [
+        "2026-12-19T12:02:00+08:00",
+        "2026-12-19T13:08:00+08:00"
+      ],
+      "privateMinPoints": 6,
+      "routeMinutes": 13,
+      "allowCounter": true
+    },
+    {
+      "agentId": "X",
+      "style": "细致",
+      "fictionalBuilding": "模拟楼24",
+      "privateFreeWindow": [
+        "2026-12-19T12:03:00+08:00",
+        "2026-12-19T13:07:00+08:00"
+      ],
+      "privateMinPoints": 4,
+      "routeMinutes": 14,
+      "allowCounter": true
+    },
+    {
+      "agentId": "Y",
+      "style": "热心",
+      "fictionalBuilding": "模拟楼25",
+      "privateFreeWindow": [
+        "2026-12-19T12:04:00+08:00",
+        "2026-12-19T13:06:00+08:00"
+      ],
+      "privateMinPoints": 7,
+      "routeMinutes": 15,
+      "allowCounter": false
+    },
+    {
+      "agentId": "Z",
+      "style": "简练",
+      "fictionalBuilding": "模拟楼26",
+      "privateFreeWindow": [
+        "2026-12-19T12:05:00+08:00",
+        "2026-12-19T13:05:00+08:00"
+      ],
+      "privateMinPoints": 5,
+      "routeMinutes": 16,
+      "allowCounter": true
+    },
+    {
+      "agentId": "AA",
+      "style": "稳重",
+      "fictionalBuilding": "模拟楼27",
+      "privateFreeWindow": [
+        "2026-12-19T12:06:00+08:00",
+        "2026-12-19T13:04:00+08:00"
+      ],
+      "privateMinPoints": 3,
+      "routeMinutes": 17,
+      "allowCounter": true
+    },
+    {
+      "agentId": "AB",
+      "style": "温和",
+      "fictionalBuilding": "模拟楼28",
+      "privateFreeWindow": [
+        "2026-12-19T12:07:00+08:00",
+        "2026-12-19T13:03:00+08:00"
+      ],
+      "privateMinPoints": 6,
+      "routeMinutes": 12,
+      "allowCounter": false
+    },
+    {
+      "agentId": "AC",
+      "style": "直率",
+      "fictionalBuilding": "模拟楼29",
+      "privateFreeWindow": [
+        "2026-12-19T12:08:00+08:00",
+        "2026-12-19T13:02:00+08:00"
+      ],
+      "privateMinPoints": 4,
+      "routeMinutes": 13,
+      "allowCounter": true
+    },
+    {
+      "agentId": "AD",
+      "style": "随和",
+      "fictionalBuilding": "模拟楼30",
+      "privateFreeWindow": [
+        "2026-12-19T12:09:00+08:00",
+        "2026-12-19T13:01:00+08:00"
+      ],
+      "privateMinPoints": 7,
+      "routeMinutes": 14,
+      "allowCounter": true
+    }
+  ]
+}
